@@ -1,0 +1,713 @@
+/* Paleta e tipografia base. Claro e escuro saem do mesmo conjunto de
+   variáveis; o tema escuro só troca os valores. */
+:root {
+  color-scheme: light dark;
+
+  --fundo: #fbfaf8;
+  --fundo-cartao: #ffffff;
+  --borda: #e3e0da;
+  --texto: #27241f;
+  --texto-fraco: #6b655c;
+  --acento: #2f6f4f;
+  --acento-fraco: #e8f1eb;
+  --ok: #2f6f4f;
+  --erro: #a33a2a;
+  --erro-fraco: #fbeae7;
+  --codigo-fundo: #f4f2ee;
+
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  font: 16px/1.55 var(--sans);
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #17191a;
+    --fundo-cartao: #1f2223;
+    --borda: #323638;
+    --texto: #e9e6e1;
+    --texto-fraco: #a4a09a;
+    --acento: #6fbf93;
+    --acento-fraco: #1d2a23;
+    --ok: #6fbf93;
+    --erro: #e08a7a;
+    --erro-fraco: #2c201e;
+    --codigo-fundo: #262a2b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--codigo-fundo);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.pagina {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.cabecalho h1 {
+  font-size: 1.9rem;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  color: var(--texto-fraco);
+}
+
+.cartao {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.cartao h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.enunciado {
+  margin: 0 0 1.25rem;
+  color: var(--texto-fraco);
+}
+
+.editor {
+  width: 100%;
+  min-height: 11rem;
+  padding: 0.9rem 1rem;
+  font: 14px/1.6 var(--mono);
+  color: var(--texto);
+  background: var(--codigo-fundo);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  resize: vertical;
+  tab-size: 4;
+}
+
+.editor:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button.principal {
+  padding: 0.55rem 1.3rem;
+  font: 600 15px var(--sans);
+  color: #fff;
+  background: var(--acento);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.principal:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.estado {
+  font-size: 0.875rem;
+  color: var(--texto-fraco);
+}
+
+.estado--falhou {
+  color: var(--erro);
+}
+
+.estado--pronto {
+  color: var(--ok);
+}
+
+.resultado {
+  margin-top: 1.5rem;
+}
+
+.placar {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.placar--ok {
+  color: var(--ok);
+}
+
+.casos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.caso {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.caso--ok {
+  background: var(--acento-fraco);
+  border-color: transparent;
+}
+
+.caso--falhou {
+  background: var(--erro-fraco);
+  border-color: transparent;
+}
+
+.caso__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.caso__marca {
+  font-weight: 700;
+}
+
+.caso--ok .caso__marca {
+  color: var(--ok);
+}
+
+.caso--falhou .caso__marca {
+  color: var(--erro);
+}
+
+.etiqueta {
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-fraco);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.caso__detalhe {
+  margin-top: 0.5rem;
+}
+
+.caso__detalhe code {
+  display: block;
+  white-space: pre-wrap;
+  background: transparent;
+  padding: 0;
+  color: var(--texto);
+}
+
+.dica {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-fraco);
+}
+
+.aviso {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+}
+
+.aviso--erro {
+  background: var(--erro-fraco);
+  color: var(--texto);
+}
+
+.aviso p {
+  margin: 0.35rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* ---- diagrama de setas ---- */
+
+.lado-a-lado {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .lado-a-lado {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagrama__svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.moldura {
+  fill: none;
+  stroke: var(--borda);
+  stroke-width: 1.5;
+}
+
+.moldura__rotulo {
+  font: 600 11px var(--sans);
+  fill: var(--texto-fraco);
+  letter-spacing: 0.02em;
+}
+
+.seta {
+  stroke: var(--texto-fraco);
+  stroke-width: 1.6;
+  transition: stroke 0.15s;
+}
+
+.seta--problema {
+  stroke: var(--erro);
+  stroke-width: 2.2;
+}
+
+.seta--destaque {
+  stroke: var(--acento);
+  stroke-width: 2.4;
+}
+
+.ponto__bola {
+  fill: var(--texto);
+  transition: fill 0.15s;
+}
+
+.ponto__alvo {
+  fill: transparent;
+}
+
+.ponto__rotulo {
+  font: 13px var(--mono);
+  fill: var(--texto);
+}
+
+.ponto--clicavel {
+  cursor: pointer;
+}
+
+.ponto--clicavel:hover .ponto__bola {
+  fill: var(--acento);
+}
+
+.ponto:focus {
+  outline: none;
+}
+
+.ponto--clicavel:focus-visible .ponto__alvo {
+  fill: var(--acento-fraco);
+  stroke: var(--acento);
+}
+
+.ponto--selecionado .ponto__bola {
+  fill: var(--acento);
+}
+
+.ponto--selecionado .ponto__alvo {
+  fill: var(--acento-fraco);
+}
+
+.ponto--problema .ponto__bola {
+  fill: var(--erro);
+}
+
+.ponto--problema .ponto__rotulo {
+  fill: var(--erro);
+}
+
+.ponto--ausente .ponto__bola {
+  fill: none;
+  stroke: var(--texto-fraco);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+
+.ponto--ausente .ponto__rotulo {
+  fill: var(--texto-fraco);
+}
+
+.ponto--pendente .ponto__bola {
+  fill: none;
+  stroke: var(--texto-fraco);
+  stroke-width: 1.5;
+}
+
+.diagrama__ajuda {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+  min-height: 2.4em;
+}
+
+/* ---- propriedades em tempo real ---- */
+
+.propriedades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.propriedade {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--erro-fraco);
+  border-radius: 8px;
+}
+
+.propriedade--vale {
+  background: var(--acento-fraco);
+}
+
+.propriedade__marca {
+  font-weight: 700;
+  color: var(--erro);
+  line-height: 1.4;
+}
+
+.propriedade--vale .propriedade__marca {
+  color: var(--ok);
+}
+
+.propriedade__nome {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.propriedade__porque {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
+
+/* ---- abas de exemplos ---- */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.aba {
+  padding: 0.35rem 0.75rem;
+  font: 500 0.85rem var(--sans);
+  color: var(--texto-fraco);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.aba--ativa {
+  color: var(--acento);
+  border-color: var(--acento);
+  background: var(--acento-fraco);
+}
+
+.regra {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.observacao {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-fraco);
+  border-left: 2px solid var(--borda);
+  padding-left: 0.75rem;
+}
+
+button.secundaria {
+  padding: 0.45rem 0.9rem;
+  font: 500 0.9rem var(--sans);
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.secundaria:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* ---- inversa ---- */
+
+.inversa {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.inversa__veredito {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.inversa__veredito--ok {
+  color: var(--ok);
+}
+
+.motivos {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+.exercicio h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+/* ---- composição ---- */
+
+.seta--apagada {
+  stroke: var(--borda);
+  stroke-width: 1.3;
+}
+
+.ponto--aceso .ponto__bola {
+  fill: var(--acento);
+}
+
+.ponto--aceso .ponto__rotulo {
+  fill: var(--acento);
+  font-weight: 600;
+}
+
+.conta {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--codigo-fundo);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.conta p {
+  margin: 0;
+}
+
+.conta code {
+  background: transparent;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.conta__vazia {
+  color: var(--texto-fraco);
+  font-size: 0.9rem;
+}
+
+.aviso--atencao {
+  background: var(--codigo-fundo);
+  margin-top: 1.25rem;
+}
+
+.aviso--atencao p {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+/* ---- montar a prova ---- */
+
+.enunciado-da-prova {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.prova {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .prova {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prova h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
+}
+
+.prova__vazia {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--texto-fraco);
+}
+
+.prova__montagem {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.prova__item {
+  color: var(--texto-fraco);
+}
+
+.prova__item .passo {
+  color: var(--texto);
+}
+
+.prova__mesa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.passo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+  background: var(--codigo-fundo);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+button.passo--disponivel {
+  display: block;
+  width: 100%;
+  color: var(--texto);
+  font-family: var(--sans);
+  cursor: pointer;
+  border-color: var(--borda);
+  background: transparent;
+}
+
+button.passo--disponivel:hover {
+  border-color: var(--acento);
+}
+
+.passo--errado {
+  background: var(--erro-fraco);
+  border-color: var(--erro);
+}
+
+.passo__justificativa {
+  color: var(--texto-fraco);
+  font-style: italic;
+}
+
+.passo__tirar {
+  flex: none;
+  padding: 0 0.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--texto-fraco);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.passo__tirar:hover {
+  color: var(--erro);
+}
+
+.veredito {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--erro);
+}
+
+.veredito--ok {
+  color: var(--ok);
+}
+
+.gabarito {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.gabarito h3,
+.gabarito h4 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
+}
+
+.gabarito h4 {
+  margin-top: 1.25rem;
+}
+
+.gabarito ol,
+.gabarito ul {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gabarito__distratores {
+  list-style: none;
+  padding-left: 0;
+}
+
+.gabarito__passo {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.gabarito__comentario {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
