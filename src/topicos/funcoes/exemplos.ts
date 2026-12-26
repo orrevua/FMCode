@@ -77,15 +77,15 @@ export const exemplos: Exemplo[] = [
 ]
 
 /** f: A → B e g: B → C do exemplo de composição do trabalho. */
-export const composicaoDoTrabalho = {
+export const composicaoDoTrabalho: { f: FuncaoFinita; g: FuncaoFinita } = {
   f: {
     dominio: ['1', '2', '3'],
     contradominio: ['2', '3', '4'],
     leva: { '1': '2', '2': '3', '3': '4' },
-  } satisfies FuncaoFinita,
+  },
   g: {
     dominio: ['2', '3', '4'],
     contradominio: ['4', '9', '16'],
     leva: { '2': '4', '3': '9', '4': '16' },
-  } satisfies FuncaoFinita,
+  },
 }

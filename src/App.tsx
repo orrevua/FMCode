@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Explorar } from './topicos/funcoes/Explorar'
-import { Exercicio } from './componentes/Exercicio'
+import { Compor } from './topicos/funcoes/Compor'
+import { Programar } from './topicos/funcoes/Programar'
 import { ExecutorPython, type EstadoDoExecutor } from './lib/python/executor'
-import { exercicioDeTeste } from './conteudo/exercicio-de-teste'
 
 export default function App() {
   const executor = useMemo(() => new ExecutorPython(), [])
@@ -28,18 +28,9 @@ export default function App() {
 
       <Explorar />
 
-      <section className="cartao">
-        <h2>2. Programe a definição</h2>
-        <p className="enunciado">
-          Quando a definição não entra, implemente ela. Escrever o código
-          obriga a percorrer o que a definição pede.
-        </p>
-        <Exercicio
-          exercicio={exercicioDeTeste}
-          executor={executor}
-          estado={estado}
-        />
-      </section>
+      <Compor />
+
+      <Programar executor={executor} estado={estado} />
     </main>
   )
 }
