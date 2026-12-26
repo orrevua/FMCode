@@ -11,9 +11,27 @@ A ideia completa, incluindo turmas, ranking e painel da professora, está em
 
 ## Estado
 
-Esqueleto de pé e Python rodando no navegador. O tópico do primeiro
-protótipo ainda não foi escolhido — depende do trabalho entregue à
-professora.
+Protótipo de **um tópico ponta a ponta**: funções, na cadeia
+injetiva/sobrejetiva → composição → inversa.
+
+O tópico veio do trabalho entregue à professora
+([`docs/trabalho-funcoes.pdf`](docs/trabalho-funcoes.pdf)). Na conclusão
+dele: *"No começo, a composição me parecia muito difícil, e a inversa mais
+ainda"*. Os exemplos do diagrama e as provas são os do próprio trabalho.
+
+Quatro telas, nos três movimentos da ideia:
+
+1. **Mexa na função** — diagrama de setas clicável; as propriedades mudam
+   junto e quem quebrou cada uma fica em destaque. O botão de inverter
+   mostra por que a inversa falha, no elemento.
+2. **Siga o caminho da composição** — A → B → C com o caminho aceso, para
+   ver que a `f` age primeiro. Trocar a ordem aqui nem existe, e o app diz
+   por quê.
+3. **Programe a definição** — `e_injetiva`, `e_sobrejetiva`, `compor` e
+   `inversa` em Python, com casos limite e dicas por caso.
+4. **Monte a prova** — os passos da prova fora de ordem, misturados com
+   passos que não pertencem a ela; conferência aponta a primeira posição
+   errada, e o gabarito comenta passo a passo.
 
 ## Decisões tomadas
 
@@ -23,6 +41,7 @@ professora.
 | Primeiro passo | Um tópico ponta a ponta (visualização → código → forma formal) |
 | Stack | Vite + React + TypeScript, sem servidor |
 | Pyodide | Servido pelo próprio app (`public/pyodide`), não por CDN |
+| Parte formal | Montagem de prova conferível, com gabarito comentado, em vez de só autoavaliação |
 
 Turma, ranking e painel da professora ficam para depois da validação do
 formato, e com dados fictícios até ela topar.
@@ -43,7 +62,13 @@ Outros comandos:
 ```bash
 npm run build   # typecheck + build de produção
 npm run lint
+npm run teste   # testes do modelo, das provas e dos exercícios
 ```
+
+Os testes dos exercícios rodam a solução de referência de cada um contra os
+próprios casos, no mesmo Pyodide do navegador, e conferem que o código
+inicial ainda **não** passa. Caso de teste escrito errado aparece aqui, não
+na frente de quem está estudando.
 
 ## Como o código do aluno é corrigido
 
@@ -67,3 +92,25 @@ aparece quando aquele caso falha.
 
 Exemplo em `src/conteudo/exercicio-de-teste.ts` — serve de verificação de
 que o Python está de pé e sai quando os exercícios de verdade entrarem.
+
+## Estrutura
+
+```
+src/dominio/        função finita, propriedades, composição, inversa, prova
+src/componentes/    diagrama de setas, diagrama de composição, exercício
+src/topicos/funcoes/ as quatro telas do tópico
+src/conteudo/       exercícios e provas, em dados
+src/lib/python/     Pyodide no worker e o corretor
+```
+
+O modelo de função trata o mapeamento como **parcial** de propósito:
+enquanto a pessoa monta o diagrama há elementos sem seta, e é aí que dá
+para mostrar que ainda não é função. Cada predicado devolve também **quem
+quebrou** a propriedade, para a interface destacar o elemento em vez de só
+dizer que falhou.
+
+## O que ainda não existe
+
+Turma, ranking, painel da professora e login — tudo o que o handoff coloca
+depois da validação do formato. A correção hoje roda só no navegador, o que
+basta para prática livre mas não para pontuação valendo.

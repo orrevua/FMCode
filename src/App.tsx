@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Explorar } from './topicos/funcoes/Explorar'
 import { Compor } from './topicos/funcoes/Compor'
 import { Programar } from './topicos/funcoes/Programar'
+import { Provar } from './topicos/funcoes/Provar'
 import { ExecutorPython, type EstadoDoExecutor } from './lib/python/executor'
 
 export default function App() {
@@ -31,6 +32,8 @@ export default function App() {
       <Compor />
 
       <Programar executor={executor} estado={estado} />
+
+      <Provar />
     </main>
   )
 }

@@ -547,3 +547,167 @@ button.secundaria:hover {
   font-size: 0.92rem;
   color: var(--texto);
 }
+
+/* ---- montar a prova ---- */
+
+.enunciado-da-prova {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.prova {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .prova {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prova h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
+}
+
+.prova__vazia {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--texto-fraco);
+}
+
+.prova__montagem {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.prova__item {
+  color: var(--texto-fraco);
+}
+
+.prova__item .passo {
+  color: var(--texto);
+}
+
+.prova__mesa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.passo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+  background: var(--codigo-fundo);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+button.passo--disponivel {
+  display: block;
+  width: 100%;
+  color: var(--texto);
+  font-family: var(--sans);
+  cursor: pointer;
+  border-color: var(--borda);
+  background: transparent;
+}
+
+button.passo--disponivel:hover {
+  border-color: var(--acento);
+}
+
+.passo--errado {
+  background: var(--erro-fraco);
+  border-color: var(--erro);
+}
+
+.passo__justificativa {
+  color: var(--texto-fraco);
+  font-style: italic;
+}
+
+.passo__tirar {
+  flex: none;
+  padding: 0 0.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--texto-fraco);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.passo__tirar:hover {
+  color: var(--erro);
+}
+
+.veredito {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--erro);
+}
+
+.veredito--ok {
+  color: var(--ok);
+}
+
+.gabarito {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.gabarito h3,
+.gabarito h4 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
+}
+
+.gabarito h4 {
+  margin-top: 1.25rem;
+}
+
+.gabarito ol,
+.gabarito ul {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gabarito__distratores {
+  list-style: none;
+  padding-left: 0;
+}
+
+.gabarito__passo {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.gabarito__comentario {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
