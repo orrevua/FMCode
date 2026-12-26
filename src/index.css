@@ -245,3 +245,252 @@ button.principal:disabled {
   font-size: 0.85rem;
   white-space: pre-wrap;
 }
+
+/* ---- diagrama de setas ---- */
+
+.lado-a-lado {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .lado-a-lado {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagrama__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.moldura {
+  fill: none;
+  stroke: var(--borda);
+  stroke-width: 1.5;
+}
+
+.moldura__rotulo {
+  font: 600 11px var(--sans);
+  fill: var(--texto-fraco);
+  letter-spacing: 0.02em;
+}
+
+.seta {
+  stroke: var(--texto-fraco);
+  stroke-width: 1.6;
+  transition: stroke 0.15s;
+}
+
+.seta--problema {
+  stroke: var(--erro);
+  stroke-width: 2.2;
+}
+
+.seta--destaque {
+  stroke: var(--acento);
+  stroke-width: 2.4;
+}
+
+.ponto__bola {
+  fill: var(--texto);
+  transition: fill 0.15s;
+}
+
+.ponto__alvo {
+  fill: transparent;
+}
+
+.ponto__rotulo {
+  font: 13px var(--mono);
+  fill: var(--texto);
+}
+
+.ponto--clicavel {
+  cursor: pointer;
+}
+
+.ponto--clicavel:hover .ponto__bola {
+  fill: var(--acento);
+}
+
+.ponto--clicavel:focus-visible {
+  outline: none;
+}
+
+.ponto--clicavel:focus-visible .ponto__alvo {
+  fill: var(--acento-fraco);
+  stroke: var(--acento);
+}
+
+.ponto--selecionado .ponto__bola {
+  fill: var(--acento);
+}
+
+.ponto--selecionado .ponto__alvo {
+  fill: var(--acento-fraco);
+}
+
+.ponto--problema .ponto__bola {
+  fill: var(--erro);
+}
+
+.ponto--problema .ponto__rotulo {
+  fill: var(--erro);
+}
+
+.ponto--ausente .ponto__bola {
+  fill: none;
+  stroke: var(--texto-fraco);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+
+.ponto--ausente .ponto__rotulo {
+  fill: var(--texto-fraco);
+}
+
+.ponto--pendente .ponto__bola {
+  fill: none;
+  stroke: var(--texto-fraco);
+  stroke-width: 1.5;
+}
+
+.diagrama__ajuda {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+  min-height: 2.4em;
+}
+
+/* ---- propriedades em tempo real ---- */
+
+.propriedades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.propriedade {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--erro-fraco);
+  border-radius: 8px;
+}
+
+.propriedade--vale {
+  background: var(--acento-fraco);
+}
+
+.propriedade__marca {
+  font-weight: 700;
+  color: var(--erro);
+  line-height: 1.4;
+}
+
+.propriedade--vale .propriedade__marca {
+  color: var(--ok);
+}
+
+.propriedade__nome {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.propriedade__porque {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
+
+/* ---- abas de exemplos ---- */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.aba {
+  padding: 0.35rem 0.75rem;
+  font: 500 0.85rem var(--sans);
+  color: var(--texto-fraco);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.aba--ativa {
+  color: var(--acento);
+  border-color: var(--acento);
+  background: var(--acento-fraco);
+}
+
+.regra {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.observacao {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-fraco);
+  border-left: 2px solid var(--borda);
+  padding-left: 0.75rem;
+}
+
+button.secundaria {
+  padding: 0.45rem 0.9rem;
+  font: 500 0.9rem var(--sans);
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.secundaria:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* ---- inversa ---- */
+
+.inversa {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.inversa__veredito {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.inversa__veredito--ok {
+  color: var(--ok);
+}
+
+.motivos {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+.exercicio h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.02rem;
+}

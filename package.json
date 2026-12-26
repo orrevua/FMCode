@@ -11,7 +11,7 @@
     "pyodide": "node scripts/copia-pyodide.mjs",
     "predev": "node scripts/copia-pyodide.mjs",
     "prebuild": "node scripts/copia-pyodide.mjs",
-    "teste": "node --test tests/"
+    "teste": "node --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "pyodide": "^314.0.8",
